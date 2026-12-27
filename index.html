@@ -46,16 +46,23 @@ input,select,textarea{display:block;width:100%;font:inherit;padding:10px;margin-
 footer{padding:34px 0;font-size:.95rem}
 :focus-visible{outline:3px solid var(--y);outline-offset:2px}
 @media(max-width:760px){header .w{flex-wrap:wrap;padding-bottom:6px}nav{order:3;width:100%}html{scroll-padding-top:120px}}
+button.btn{cursor:pointer;font:600 1rem Barlow,Arial,sans-serif}
+.bar{display:none}
+@media(max-width:760px){.bar{display:flex;flex-direction:column;gap:10px;position:fixed;right:12px;bottom:12px;padding-bottom:env(safe-area-inset-bottom,0px);z-index:6}.bar a{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--y);box-shadow:0 2px 8px #0006}.bar svg{width:22px;height:22px;fill:none;stroke:#0b132b;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}footer{padding-bottom:90px}}
+.baner{display:block;margin:10px;padding:14px;border-radius:8px;background:var(--y);color:#0b132b;text-align:center;text-decoration:none;font:700 1.4rem/1.2 'Barlow Condensed','Arial Narrow',sans-serif;animation:vib 1.6s infinite}
+@keyframes vib{0%,70%,100%{transform:translateX(0)}75%,85%,95%{transform:translateX(-4px)}80%,90%{transform:translateX(4px)}}
+@media(prefers-reduced-motion:reduce){.baner{animation:none}}
 </style>
 </head>
 <body>
 <header><div class="w">
 <a class="logo" href="#pocetna"><span class="l">L</span>START AUTO</a>
-<nav><a href="#onama">O nama</a><a href="#kategorije">Kategorije</a><a href="#koraci">Obuka</a><a href="#cene">Cene</a><a href="#pitanja">Pitanja</a><a href="#kontakt">Kontakt</a></nav>
+<nav><a href="#onama">O nama</a><a href="#kategorije">Kategorije</a><a href="#koraci">Obuka</a><a href="#cene">Cene</a><a href="#kviz">Kviz</a><a href="#recenzije">Recenzije</a><a href="#pitanja">Pitanja</a><a href="#kontakt">Kontakt</a></nav>
 <a class="btn" href="tel:+381658041162">Pozovite</a>
 </div></header>
 
 <main id="pocetna">
+<a class="baner" href="tel:+381658041162">Nemate još vozačku dozvolu? Pozovite odmah: 065/804-11-62</a>
 <div class="dark"><div class="w hero">
 <h1>Do vozačke dozvole<br>u Vranju</h1>
 <p>Auto škola Start Auto obučava kandidate za A i B kategoriju. Pozovite nas i dogovorite upis.</p>
@@ -88,7 +95,7 @@ footer{padding:34px 0;font-size:.95rem}
 <section id="cene"><div class="w">
 <h2>Troškovi za B kategoriju</h2>
 <div class="box scroll"><table>
-<tr><td>Teorijska i praktična obuka</td><td>na upit</td></tr>
+<tr><td>Teorijska i praktična obuka</td><td>po dogovoru, moguće na rate</td></tr>
 <tr><td>Takse MUP-a za ispite</td><td>1.777 RSD</td></tr>
 <tr><td>Naknade za polaganje (teorija i vožnja)</td><td>oko 10.000 RSD</td></tr>
 <tr><td>Lekarsko uverenje</td><td>oko 2.500 RSD</td></tr>
@@ -97,10 +104,18 @@ footer{padding:34px 0;font-size:.95rem}
 </table>
 <p class="mut">Iznosi sa „oko“ su prosečne vrednosti, a ne cenovnik škole. Tačnu cenu proverite pozivom.</p></div></div></section>
 
+<section id="kviz"><div class="w"><h2>Proverite znanje</h2><div class="box"><h3 id="q"></h3><div class="row" id="o"></div><p id="r" role="status"></p></div></div></section>
+
+<section id="recenzije"><div class="w"><h2>Recenzije</h2><div class="box"><div class="big">5,0 ★★★★★</div><p>Prosečna ocena na Google-u, 9 recenzija (decembar 2026).</p><br><a class="btn" target="_blank" rel="noopener" href="https://search.google.com/local/reviews?placeid=ChIJya29bIMfVRMRIStCwcSU5aw">Pročitajte recenzije na Google-u</a></div></div></section>
+
 <section id="pitanja"><div class="w">
 <h2>Česta pitanja</h2>
 <details><summary>Za koje kategorije obučavate?</summary><p>Za A i B kategoriju.</p></details>
 <details><summary>Koliko košta obuka?</summary><p>Aktuelnu cenu i uslove plaćanja dobijate pozivom na 065 804 11 62.</p></details>
+<details><summary>Da li može plaćanje na rate?</summary><p>Da. Broj i iznos rata dogovaramo pri upisu.</p></details>
+<details><summary>Koje je radno vreme?</summary><p>Od ponedeljka do subote od 08 do 16 h. Van toga po dogovoru.</p></details>
+<details><summary>Kada mogu da idem na časove vožnje?</summary><p>Termine dogovaramo sa vama.</p></details>
+<details><summary>Kako se upisujem?</summary><p>Pozovite, pošaljite poruku ili mejl, ili dođite u školu u radno vreme.</p></details>
 <details><summary>Gde se nalazite?</summary><p>Milorada Stošića 15, Vranje.</p></details>
 </div></section>
 
@@ -109,6 +124,7 @@ footer{padding:34px 0;font-size:.95rem}
 <h2>Kontakt</h2>
 <p>Milorada Stošića 15, 17501 Vranje</p>
 <p>Mobilni: <a href="tel:+381658041162">065 804 11 62</a><br>Fiksni: <a href="tel:+38117431485">017 431 485</a></p>
+<p>Radno vreme: pon–sub 08–16 h, ostalo po dogovoru<br>Mejl: <a href="mailto:startauto15@gmail.com">startauto15@gmail.com</a></p>
 <p><a href="https://www.instagram.com/startauto.vranje/" target="_blank" rel="noopener">Instagram: startauto.vranje</a></p><br>
 <div class="row"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Auto+%C5%A1kola+Start+Auto+Milorada+Sto%C5%A1i%C4%87a+15+Vranje">Otvorite mapu</a><a class="btn alt" href="viber://chat?number=%2B381658041162">Viber</a></div>
 </div>
@@ -117,18 +133,30 @@ footer{padding:34px 0;font-size:.95rem}
 <label>Ime i prezime<input id="ime" autocomplete="name"></label>
 <label>Kategorija<select id="kat"><option>B</option><option>A</option></select></label>
 <label>Poruka<textarea id="por" rows="3"></textarea></label>
-<a class="btn" id="sms" href="sms:+381658041162">Pripremite SMS</a>
+<a class="btn" id="sms" href="sms:+381658041162">Pripremite SMS</a> <a class="btn alt" id="mail" href="mailto:startauto15@gmail.com">Pošaljite mejl</a>
 <p>Otvara se aplikacija za poruke na telefonu, gde sami šaljete upit.</p>
 </div>
 </div></section>
+<a class="baner" href="tel:+381658041162">Nemate još vozačku dozvolu? Pozovite odmah: 065/804-11-62</a>
 </main>
 
 <footer class="dark"><div class="w">
 <p>Trgovinsko uslužno društvo Start Auto d.o.o. Vranje<br>PIB 100549385, matični broj 07649738<br>© 2026 Start Auto</p>
 </div></footer>
+<div class="bar"><a href="tel:+381658041162" aria-label="Pozovi"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2c1 3 3 5 6 6l2-3 5 2v4c0 1-1 2-2 2C10 20 4 14 3 5c0-1 1-2 2-2z"/></svg></a><a href="viber://chat?number=%2B381658041162" aria-label="Viber poruka"><svg viewBox="0 0 24 24"><path d="M4 4h16v13H10l-5 4v-4H4zM8 9h8M8 13h5"/></svg></a><a href="mailto:startauto15@gmail.com" aria-label="Mejl"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg></a></div>
+<script>
+const Q=[['Šta morate uraditi kod znaka STOP?',['Usporiti','Zaustaviti vozilo','Dati zvučni signal'],1],['Opšte ograničenje brzine u naselju u Srbiji je:',['50 km/h','60 km/h','70 km/h'],0],['Trouglasti znak sa crvenim obodom i vrhom nagore najčešće:',['Zabranjuje','Obaveštava','Upozorava na opasnost'],2],['Koliko alkohola sme da ima vozač sa probnom dozvolom?',['Nimalo','0,2 mg/ml','0,5 mg/ml'],0]];
+let n=0,p=0;
+function kviz(){const o=document.getElementById('o'),q=document.getElementById('q'),r=document.getElementById('r');o.textContent='';
+const add=(t,f)=>{const b=document.createElement('button');b.className='btn';b.textContent=t;b.onclick=f;o.append(b)};
+if(n==Q.length){q.textContent='Rezultat: '+p+' od '+Q.length;r.textContent='';add('Ponovo',()=>{n=p=0;kviz()});return}
+const[tx,a,c]=Q[n];q.textContent=tx;r.textContent='Pitanje '+(n+1)+' od '+Q.length;
+a.forEach((x,i)=>add(x,()=>{if(i==c)p++;r.textContent=i==c?'Tačno!':'Netačno. Tačan odgovor: '+a[c];o.textContent='';add('Dalje',()=>{n++;kviz()})}))}
+kviz();
+</script>
 <script>
 const $=id=>document.getElementById(id);
-function sms(){$('sms').href='sms:+381658041162?&body='+encodeURIComponent('Zdravo, zanima me obuka za '+$('kat').value+' kategoriju. '+$('por').value+' '+$('ime').value)}
+function sms(){const t='Zdravo, zanima me obuka za '+$('kat').value+' kategoriju. '+$('por').value+' '+$('ime').value;$('mail').href='mailto:startauto15@gmail.com?subject=Upit%20za%20upis&body='+encodeURIComponent(t);$('sms').href='sms:+381658041162?&body='+encodeURIComponent('Zdravo, zanima me obuka za '+$('kat').value+' kategoriju. '+$('por').value+' '+$('ime').value)}
 ['ime','kat','por'].forEach(i=>$(i).addEventListener('input',sms));sms();
 </script>
 </body>
