@@ -205,5 +205,67 @@ document.querySelectorAll('.foto').forEach(b=>b.onclick=()=>{const d=document.ge
 <script>
 if(new Date()<new Date(2027,0,8))document.querySelector('.logo').classList.add('kapa');
 </script>
+<style>
+#cb-btn,#cb-hi{position:fixed;left:calc(12px + .6cm);z-index:6;border:0;cursor:pointer;font-family:Barlow,Arial,sans-serif}
+#cb-btn{bottom:calc(12px + env(safe-area-inset-bottom,0px));width:54px;height:54px;border-radius:50%;background:#ffc400;color:#0b132b;box-shadow:0 2px 8px #0006;font-size:26px}
+#cb-hi{bottom:calc(76px + env(safe-area-inset-bottom,0px));max-width:220px;padding:10px 14px;border-radius:14px 14px 14px 3px;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 4px 14px #0004;text-align:left;font-size:.95rem}
+#cb{position:fixed;left:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:11;width:min(330px,calc(100vw - 24px));height:min(440px,calc(100% - 100px));display:flex;flex-direction:column;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 8px 30px #0006}
+#cb[hidden],#cb-hi[hidden]{display:none}
+#cb header{position:static;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#0b132b;color:#fff}
+#cb header button{background:none;border:0;color:#fff;font-size:22px;cursor:pointer}
+#cb-log{flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px}
+#cb-log p{margin:0;padding:8px 11px;border-radius:12px;max-width:85%;background:var(--bg);white-space:pre-line;font-size:.95rem}
+#cb-log p.me{align-self:flex-end;background:#ffc400;color:#0b132b}
+#cb-q{display:flex;flex-wrap:wrap;gap:6px;padding:0 10px 8px}
+#cb-q button{border:1px solid var(--line);border-radius:20px;background:none;color:var(--ink);padding:5px 10px;cursor:pointer}
+#cb form{display:flex;gap:6px;padding:8px;border-top:1px solid var(--line)}
+#cb input{flex:1;min-width:0;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+#cb form button{border:0;border-radius:8px;background:#ffc400;color:#0b132b;font-weight:600;padding:0 12px}
+</style>
+<button id="cb-hi" type="button" hidden>Zdravo, kako mogu da Vam pomognem?</button>
+<div id="cb" role="dialog" aria-label="Start Auto pomoćnik" hidden>
+<header><b>Start Auto pomoćnik</b><button type="button" id="cb-x" aria-label="Zatvori">×</button></header>
+<div id="cb-log" aria-live="polite"></div>
+<div id="cb-q"></div>
+<form id="cb-f"><input id="cb-in" aria-label="Vaše pitanje" placeholder="Upišite pitanje" autocomplete="off"><button>Pošalji</button></form>
+</div>
+<button id="cb-btn" type="button" aria-label="Otvori čet">💬</button>
+<script>
+(()=>{
+const g=id=>document.getElementById(id),tel='065 804 11 62';
+/* [ključne reči (bez kvačica), odgovor] */
+const K=[
+[/\b(cen|kost|koliko|taks|para|novac)/,'Cena obuke je po dogovoru, a plaćanje je moguće na rate. Okvirni troškovi su u odeljku „Troškovi za B kategoriju“. Za tačnu cenu pozovite '+tel+'.'],
+[/\b(rate|rata|ratama|placanj)/,'Da, moguće je plaćanje na rate. Broj i iznos rata dogovaramo pri upisu.'],
+[/(radno|radite|vreme|otvoren|kada)/,'Radimo od ponedeljka do subote od 08 do 16 h, a van toga po dogovoru.'],
+[/(adres|gde|lokacij|nalazite|ulic|mapa)/,'Nalazimo se u ulici Milorada Stošića 15, 17501 Vranje.'],
+[/(telefon|broj|poz[io]v|kontakt|viber|mobiln|fiksn)/,'Mobilni i Viber: '+tel+'\nFiksni: 017 431 485'],
+[/(mejl|mail|posta)/,'Mejl: startauto15@gmail.com'],
+[/(instagram|mrez)/,'Instagram: startauto.vranje'],
+[/(kategorij|motor|automobil|a i b)/,'Obučavamo za A (motocikl) i B (automobil) kategoriju.'],
+[/(upis|prijav|dokument|lekar|pregled)/,'Za upis pozovite, pošaljite poruku ili dođite u radno vreme. Tada ćete saznati koja su dokumenta i pregledi potrebni.'],
+[/(obuk|ispit|teorij|cas|voznj|polag|prva pomoc)/,'Tok obuke: upis, teorijska obuka i ispit, praktična vožnja i prva pomoć, pa vozački ispit. Termine dogovaramo sa Vama.'],
+[/(pib|maticn|firm|osnovan|o vama|d\.?o\.?o)/,'Trgovinsko uslužno društvo Start Auto d.o.o. Vranje, osnovano 27. maja 1991.\nPIB: 100549385\nMatični broj: 07649738'],
+[/(recenzij|ocen|iskustv)/,'Ocena na Google-u je 5,0 (9 recenzija, decembar 2026).'],
+[/(zdravo|cao|dobar|pozdrav)/,'Zdravo! Pitajte me o ceni, radnom vremenu, adresi ili upisu.'],
+[/(hvala)/,'Nema na čemu! Srećno na putu.']];
+const norm=s=>s.toLowerCase().replace(/đ/g,'dj').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const add=(t,me)=>{const p=document.createElement('p');p.textContent=t;if(me)p.className='me';g('cb-log').append(p);g('cb-log').scrollTop=1e6};
+const ask=t=>{add(t,true);const n=norm(t);
+let m=K.filter(k=>k[0].test(n));
+if(m.length>1)m=m.filter(k=>!/^(Zdravo|Nema)/.test(k[1]));
+add(m.length?m.slice(0,2).map(k=>k[1]).join('\n\n'):'Na to nemam odgovor. Pozovite nas na '+tel+' ili pišite na startauto15@gmail.com.')};
+const open=v=>{g('cb').hidden=!v;g('cb-hi').hidden=true;if(v&&!g('cb-log').children.length)add('Zdravo, kako mogu da Vam pomognem?')};
+g('cb-btn').onclick=()=>open(g('cb').hidden);
+g('cb-hi').onclick=()=>open(true);
+g('cb-x').onclick=()=>open(false);
+g('cb').onkeydown=e=>{if(e.key=='Escape')open(false)};
+g('cb-f').onsubmit=e=>{e.preventDefault();const v=g('cb-in').value.trim();if(v){ask(v);g('cb-in').value=''}};
+['Cena','Radno vreme','Adresa','Upis'].forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>ask(t);g('cb-q').append(b)});
+/* poruka izlazi posle uvodne animacije */
+setTimeout(()=>{if(g('cb').hidden)g('cb-hi').hidden=false},4200);
+})();
+</script>
+<style>@media(max-width:760px){.prava{padding-left:calc(62px + .6cm)}}</style>
 </body>
 </html>
